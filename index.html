@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CognitiveAI - Collaborative Coding Interview Platform</title>
+    <meta name="description" content="Collaborative coding interview platform with Google Auth, WebSockets sync, WebRTC video calling, LeetCode runner, and Gemini AI complexity diagnostics.">
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Identity Services (OAuth Google Login) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <!-- 1. LANDING PORTAL VIEW -->
+    <div class="view-panel active" id="view-landing">
+        <div class="landing-hero">
+            <div class="landing-logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h2>Cognitive<span>AI</span></h2>
+            </div>
+            <h1>Elite Collaborative Coding Interviews</h1>
+            <p class="hero-tagline">Connecting real-time interviewers and candidates with integrated WebRTC video calling, LeetCode compiler sandboxes, and Google Gemini complexity critique models.</p>
+            
+            <div class="split-cards-container">
+                <!-- INTERVIEWER PATH -->
+                <div class="split-card glass-panel" id="card-path-interviewer">
+                    <div class="card-glow purple"></div>
+                    <div class="card-icon purple">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Technical Interviewer</h3>
+                    <p>Organize sequential candidate pipelines, search and select from LeetCode problem sets, spectate code outputs, and review Gemini AI diagnostic reports.</p>
+                    <button class="btn btn-primary w-100" onclick="openAuthPortal('interviewer')">Interviewer Portal</button>
+                </div>
+ 
+                <!-- STUDENT PATH -->
+                <div class="split-card glass-panel" id="card-path-student">
+                    <div class="card-glow cyan"></div>
+                    <div class="card-icon cyan">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Candidate / Student</h3>
+                    <p>Access your scheduled live room immediately using direct Gmail invitation links or copy-pasting your unique session Room Codes.</p>
+                    <button class="btn btn-action w-100" onclick="openAuthPortal('student')">Student Portal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIFIED AUTH VIEW (LEETCODE STYLE) -->
+    <div class="view-panel" id="view-auth-unified">
+        <div class="auth-card glass-panel" style="width: 380px; padding: 30px; background: rgba(26, 26, 26, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); position: relative;">
+            <button class="btn-back" onclick="switchView('view-landing')" style="position: absolute; top: 15px; left: 15px; background: transparent; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Back</span>
+            </button>
+            
+            <div class="auth-header" style="text-align: center; margin-top: 15px; margin-bottom: 24px;">
+                <div class="leetcode-logo" style="margin-bottom: 8px; display: flex; justify-content: center; gap: 8px; align-items: center;">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="color: var(--accent-yellow);"><path d="M16.102 17.93l-2.697 2.607c-.466.451-1.211.451-1.677 0l-8.587-8.3c-.466-.451-.466-1.17 0-1.621l8.587-8.3c.466-.451 1.211-.451 1.677 0l2.697 2.607c.466.451.466 1.17 0 1.621l-1.859 1.796c-.466.451-1.211.451-1.677 0l-5.051-4.88c-.466-.451-1.211-.451-1.677 0l-1.677 1.62c-.466.451-.466 1.17 0 1.621l5.051 4.88c.466.451.466 1.17 0 1.621l1.859 1.796zm3.328-11.42l1.677-1.62c.466-.451.466-1.17 0-1.621l-8.587-8.3c-.466-.451-1.211-.451-1.677 0l-1.677 1.62c-.466.451-.466 1.17 0 1.621l8.587 8.3c.466.451 1.211.451 1.677 0z"/></svg>
+                    <span style="font-weight: 800; font-size: 20px; letter-spacing: 0.5px; color: var(--text-main);">LeetCode <span style="color: var(--accent-yellow);">Login</span></span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 13px; margin: 0;">Access your collaborative technical workspace</p>
+            </div>
+            
+            <!-- Tab switches: Sign In vs Register -->
+            <div class="leetcode-auth-tabs" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 8px;">
+                <span class="leetcode-auth-tab active" id="tab-auth-signin" onclick="toggleLeetcodeAuthTab('signin')" style="cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-main); position: relative; padding-bottom: 8px; border-bottom: 2px solid var(--accent-yellow);">Sign In</span>
+                <span class="leetcode-auth-tab" id="tab-auth-register" onclick="toggleLeetcodeAuthTab('register')" style="cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-muted); position: relative; padding-bottom: 8px;">Register</span>
+            </div>
+            
+            <!-- FORM 1: SIGN IN -->
+            <form id="form-leetcode-signin" onsubmit="handleLeetcodeSignin(event)" style="display: block; width: 100%;">
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <label for="signin-username" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Username or Email</label>
+                    <input type="text" id="signin-username" placeholder="Enter username or email" required style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box; transition: 0.2s;">
+                </div>
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <label for="signin-password" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Password</label>
+                    <input type="password" id="signin-password" placeholder="Enter password" required style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box; transition: 0.2s;">
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); cursor: pointer;">
+                        <input type="checkbox" id="signin-remember" checked style="accent-color: var(--accent-yellow);">
+                        <span>Keep me signed in</span>
+                    </label>
+                    <a href="#" onclick="alert('Password reset link is not configured for this sandbox environment. Please use Gmail Magic Link or register a new user.');" style="font-size: 13px; color: var(--accent-yellow); text-decoration: none;">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn w-100" id="btn-submit-signin" style="background: var(--accent-yellow); color: #000000; font-weight: 700; padding: 11px; font-size: 14.5px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s;">Sign In</button>
+            </form>
+            
+            <!-- FORM 2: REGISTER -->
+            <form id="form-leetcode-register" onsubmit="handleLeetcodeRegister(event)" style="display: none; width: 100%;">
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="register-username" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Username</label>
+                    <input type="text" id="register-username" placeholder="Choose a username" required style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="register-password" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Password</label>
+                    <input type="password" id="register-password" placeholder="Create password" required style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="input-group" style="margin-bottom: 12px;">
+                    <label for="register-password-confirm" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Confirm Password</label>
+                    <input type="password" id="register-password-confirm" placeholder="Repeat password" required style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box;">
+                </div>
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <label for="register-role" style="display: block; font-size: 12.5px; color: #a1a1aa; margin-bottom: 6px; text-align: left;">Account Role</label>
+                    <select id="register-role" style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 10px 14px; font-size: 14px; width: 100%; box-sizing: border-box; cursor: pointer; outline: none;">
+                        <option value="interviewer">Technical Interviewer</option>
+                        <option value="student">Candidate / Student</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn w-100" id="btn-submit-register" style="background: #10b981; color: #ffffff; font-weight: 700; padding: 11px; font-size: 14.5px; border-radius: 8px; border: none; cursor: pointer; transition: 0.2s;">Register Account</button>
+            </form>
+            
+            <div class="auth-divider" style="display: flex; align-items: center; margin: 24px 0 16px;">
+                <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.06);"></div>
+                <span style="padding: 0 12px; font-size: 12px; color: #71717a; text-transform: uppercase;">or sign in with</span>
+                <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.06);"></div>
+            </div>
+            
+            <!-- Google Login Container -->
+            <div class="google-auth-wrapper" style="margin-bottom: 16px; display: flex; justify-content: center;">
+                <div id="google-btn-unified"></div>
+            </div>
+            
+            <!-- Magic Link Request Form -->
+            <form onsubmit="handleMagicLinkSubmit(event)" id="form-unified-magic" style="width: 100%;">
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <input type="email" id="unified-magic-email" placeholder="Gmail for Magic Link" required style="flex: 1; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main); padding: 8px 12px; font-size: 13px; box-sizing: border-box;">
+                    <button type="submit" class="btn btn-action" id="btn-magic-unified" style="font-weight: 600; padding: 8px 14px; font-size: 13px; white-space: nowrap; margin-top: 0;">Send Link</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. INTERVIEWER DASHBOARD VIEW (THREE DEDICATED SECTIONS) -->
+    <div class="view-panel" id="view-dashboard-interviewer">
+        <div class="dashboard-container glass-panel">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Welcome, <span id="lbl-interviewer-name" class="user-highlight">Dr. Evelyn (Interviewer)</span></h2>
+                    <p class="meta-tagline">Manage candidates, schedule sequences, and review past interview reports.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Log Out</button>
+            </div>
+            
+            <!-- Dashboard Tab Navifiers -->
+            <div class="dashboard-tabs">
+                <button class="dash-tab active" data-tab="sec-todays-schedule">Today's Schedule</button>
+                <button class="dash-tab" data-tab="sec-create-sequence">Create Today's Sequence</button>
+                <button class="dash-tab" data-tab="sec-past-interviews">Past Interviews</button>
+                <button class="dash-tab" data-tab="sec-my-profile">My Profile</button>
+            </div>
+            
+            <div class="dashboard-tab-content">
+                <!-- SECTION 1: TODAY'S SCHEDULE -->
+                <div class="dash-section active" id="sec-todays-schedule">
+                    <div class="active-sessions-log">
+                        <h3>Allocated Assessments For Today</h3>
+                        <div class="sessions-list" id="todays-schedule-container">
+                            <!-- Dynamically loaded today's schedules -->
+                            <p class="empty-state">No interviews scheduled for today yet. Use the "Create Today's Sequence" tab.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SECTION 2: CREATE TODAY'S INTERVIEW SEQUENCE -->
+                <div class="dash-section" id="sec-create-sequence">
+                    <div class="dash-action-card scheduler-action-card">
+                        <h4>Configure Today's Sequence (Up to 5 Candidates)</h4>
+                        <p>Set a base starting time and consecutive timeblocks. Invitations will be sent to the candidate emails immediately.</p>
+                        <form id="form-scheduler" onsubmit="handleSequentialScheduling(event)">
+                            <div class="scheduler-settings-row">
+                                <div class="input-group">
+                                    <label for="sched-base-time">Base Start Time</label>
+                                    <input type="datetime-local" id="sched-base-time" required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="sched-duration">Duration Per Slot</label>
+                                    <select id="sched-duration">
+                                        <option value="30">30 Minutes</option>
+                                        <option value="45" selected>45 Minutes</option>
+                                        <option value="60">60 Minutes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="candidates-inputs-header">
+                                <span>Candidate Sequence Pipeline</span>
+                            </div>
+                            
+                            <div class="scheduler-candidates-list">
+                                <!-- Candidate 1 -->
+                                <div class="candidate-input-row">
+                                    <span class="row-num">1</span>
+                                    <input type="text" class="cand-name" placeholder="Candidate A Name" required>
+                                    <input type="email" class="cand-email" placeholder="candidate.a@gmail.com" required>
+                                </div>
+                                <!-- Candidate 2 -->
+                                <div class="candidate-input-row">
+                                    <span class="row-num">2</span>
+                                    <input type="text" class="cand-name" placeholder="Candidate B Name">
+                                    <input type="email" class="cand-email" placeholder="candidate.b@gmail.com">
+                                </div>
+                                <!-- Candidate 3 -->
+                                <div class="candidate-input-row">
+                                    <span class="row-num">3</span>
+                                    <input type="text" class="cand-name" placeholder="Candidate C Name">
+                                    <input type="email" class="cand-email" placeholder="candidate.c@gmail.com">
+                                </div>
+                                <!-- Candidate 4 -->
+                                <div class="candidate-input-row">
+                                    <span class="row-num">4</span>
+                                    <input type="text" class="cand-name" placeholder="Candidate D Name">
+                                    <input type="email" class="cand-email" placeholder="candidate.d@gmail.com">
+                                </div>
+                                <!-- Candidate 5 -->
+                                <div class="candidate-input-row">
+                                    <span class="row-num">5</span>
+                                    <input type="text" class="cand-name" placeholder="Candidate E Name">
+                                    <input type="email" class="cand-email" placeholder="candidate.e@gmail.com">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-action w-100" style="margin-top: 16px;">Schedule Sequence & Send Invite Gmails</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- SECTION 3: PAST INTERVIEWS WITH DOWNLOAD WORD DOC LINKS -->
+                <div class="dash-section" id="sec-past-interviews">
+                    <div class="active-sessions-log">
+                        <h3>Completed Assessments Archive</h3>
+                        <div class="sessions-list" id="past-interviews-container">
+                            <!-- Dynamic past session histories -->
+                            <p class="empty-state">No historical interview reports archived yet.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SECTION 4: MY PROFILE (GITHUB STYLE) -->
+                <div class="dash-section" id="sec-my-profile">
+                    <div class="profile-layout" style="grid-template-columns: 280px 1fr;">
+                        <!-- LEFT COLUMN: USER INFO CARD (GITHUB SIDEBAR) -->
+                        <div class="profile-left-col">
+                            <div class="profile-card glass-panel" style="background: transparent; border: none; padding: 0;">
+                                <div class="profile-avatar-wrapper" style="width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);">
+                                    <img id="prof-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="Avatar">
+                                </div>
+                                <h3 id="prof-display-name" style="font-size: 26px; font-weight: 600; color: #e6edf3; line-height: 1.25;">Dr. Evelyn Ross</h3>
+                                <span class="profile-username" id="prof-display-username" style="font-size: 20px; font-weight: 300; color: #7d8590;">@evelyn_ross</span>
+                                
+                                <button class="btn btn-secondary w-100 btn-sm" style="margin-top: 12px; margin-bottom: 16px; background: #21262d; border-color: rgba(240,246,252,0.1); color: #c9d1d9;" onclick="toggleEditProfileForm()">Edit Profile</button>
+                                
+                                <p class="profile-bio" id="prof-display-bio" style="font-size: 14px; color: #e6edf3; width: 100%; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px; margin-bottom: 16px;">Senior Principal Engineer & Technical Interview Panel Lead.</p>
+                                
+                                <div class="profile-details-list" style="width: 100%;">
+                                    <div class="profile-detail-item" style="color: #7d8590; font-size: 14px; margin-bottom: 8px;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #7d8590;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span id="prof-display-company" style="color: #e6edf3;">CognitiveAI Technologies</span>
+                                    </div>
+                                    <div class="profile-detail-item" style="color: #7d8590; font-size: 14px; margin-bottom: 8px;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color: #7d8590;"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                                        <span id="prof-display-github" style="color: #e6edf3;">github.com/evelyn-ross</span>
+                                    </div>
+                                    <div class="profile-detail-item" style="color: #7d8590; font-size: 14px; margin-bottom: 8px;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #7d8590;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        <span id="prof-display-website" style="color: #e6edf3;">evelynross.io</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- EDIT PROFILE FORM (HIDDEN BY DEFAULT) -->
+                            <div id="prof-edit-form-card" class="profile-card glass-panel hidden" style="margin-top: 16px; background: rgba(22, 27, 34, 0.95); border: 1px solid rgba(255,255,255,0.15);">
+                                <h4>Update Profile Coordinates</h4>
+                                <form id="form-edit-profile" onsubmit="handleSaveProfile(event)">
+                                    <div class="input-group">
+                                        <label for="prof-input-name">Real Name</label>
+                                        <input type="text" id="prof-input-name" required>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="prof-input-bio">Bio</label>
+                                        <textarea id="prof-input-bio" rows="2" style="background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-glass); border-radius: 8px; color: var(--text-main); padding: 8px; resize: none; font-family: inherit; font-size: 13px;"></textarea>
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="prof-input-company">Company / Organization</label>
+                                        <input type="text" id="prof-input-company">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="prof-input-github">GitHub Profile Link</label>
+                                        <input type="text" id="prof-input-github">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="prof-input-website">Personal Website URL</label>
+                                        <input type="text" id="prof-input-website">
+                                    </div>
+                                    <div class="input-group">
+                                        <label for="prof-input-avatar">Avatar Image URL</label>
+                                        <input type="text" id="prof-input-avatar">
+                                    </div>
+                                    
+                                    <h5 style="margin-top: 12px; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent-cyan);">LeetCode Questions Solved Stats</h5>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+                                        <div class="input-group">
+                                            <label for="prof-input-easy">Easy</label>
+                                            <input type="number" id="prof-input-easy" min="0" required>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="prof-input-medium">Medium</label>
+                                            <input type="number" id="prof-input-medium" min="0" required>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="prof-input-hard">Hard</label>
+                                            <input type="number" id="prof-input-hard" min="0" required>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="btn-group" style="margin-top: 16px;">
+                                        <button type="button" class="btn btn-secondary w-50 btn-sm" onclick="toggleEditProfileForm()">Cancel</button>
+                                        <button type="submit" class="btn btn-action w-50 btn-sm">Save Profile</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- RIGHT COLUMN: GITHUB-STYLE REPOSITORY & OVERVIEW -->
+                        <div class="profile-right-col" style="padding-left: 12px;">
+                            <!-- GITHUB NAVIGATION TABS -->
+                            <div class="github-nav-tabs">
+                                <div class="github-nav-tab active" data-profile-tab="tab-prof-overview">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                                    <span>Overview</span>
+                                </div>
+                                <div class="github-nav-tab" data-profile-tab="tab-prof-interviews">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    <span>Conducted Sessions</span>
+                                </div>
+                                <div class="github-nav-tab" data-profile-tab="tab-prof-leetcode">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+                                    <span>LeetCode Solved Stats</span>
+                                </div>
+                            </div>
+                            
+                            <!-- PROFILE SUBTAB CONTENT 1: OVERVIEW -->
+                            <div class="profile-subtab-pane active" id="tab-prof-overview">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                    <span style="font-size: 14px; color: #e6edf3; font-weight: 400;">Pinned Highlight Sessions</span>
+                                </div>
+                                
+                                <!-- PINNED CARDS GRID -->
+                                <div class="pinned-grid" id="prof-pinned-interviews-grid">
+                                    <p class="empty-state">No pinned highlight sessions.</p>
+                                </div>
+                                
+                                <!-- GITHUB ACTIVITY CONTRIBUTIONS CALENDAR -->
+                                <div class="calendar-card">
+                                    <h5 style="font-size: 14px; font-weight: 400; color: #e6edf3; margin-bottom: 12px;" id="lbl-contribution-total-count">0 contributions in the last year</h5>
+                                    <div class="calendar-wrapper">
+                                        <div class="calendar-grid" id="prof-calendar-grid">
+                                            <!-- Generated in app.js dynamically (53 cols x 7 rows) -->
+                                        </div>
+                                        <div class="calendar-legend">
+                                            <span>Less</span>
+                                            <span class="calendar-legend-box l0"></span>
+                                            <span class="calendar-legend-box l1"></span>
+                                            <span class="calendar-legend-box l2"></span>
+                                            <span class="calendar-legend-box l3"></span>
+                                            <span class="calendar-legend-box l4"></span>
+                                            <span>More</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PROFILE SUBTAB CONTENT 2: CONDUCTED SESSIONS -->
+                            <div class="profile-subtab-pane" id="tab-prof-interviews" style="display: none;">
+                                <div class="profile-card glass-panel" style="padding: 16px; margin-bottom: 16px;">
+                                    <h4 style="border-bottom: none; margin-bottom: 12px;">Conducted Sessions Log</h4>
+                                    <div class="activity-stats-grid" style="margin-bottom: 16px;">
+                                        <div class="act-stat-card">
+                                            <span class="val" id="prof-stats-sessions-2">0</span>
+                                            <span class="lbl">Conducted Interviews</span>
+                                        </div>
+                                        <div class="act-stat-card">
+                                            <span class="val" id="prof-stats-scheduled-2">0</span>
+                                            <span class="lbl">Pending Schedules</span>
+                                        </div>
+                                    </div>
+                                    <div class="schedule-list" id="prof-all-conducted-list">
+                                        <!-- Full list of schedules in list format -->
+                                        <p class="empty-state">No interview activities logged.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- PROFILE SUBTAB CONTENT 3: LEETCODE solved stats -->
+                            <div class="profile-subtab-pane" id="tab-prof-leetcode" style="display: none;">
+                                <div class="profile-card glass-panel">
+                                    <h4 style="border-bottom: none; margin-bottom: 20px;">LeetCode Questions Solved Stats</h4>
+                                    <div class="leetcode-stats-row">
+                                        <div class="solved-donut-wrapper" id="prof-donut-wrapper-2">
+                                            <div class="solved-donut-body">
+                                                <span class="total-solved-num" id="prof-solved-total-2">0</span>
+                                                <span class="total-solved-lbl">Solved</span>
+                                            </div>
+                                        </div>
+                                        <div class="stats-bars-container" style="flex: 1;">
+                                            <!-- EASY BAR -->
+                                            <div class="stats-bar-item" style="margin-bottom: 12px;">
+                                                <div class="bar-lbl-row">
+                                                    <span class="diff-tag green">Easy</span>
+                                                    <span class="bar-nums"><strong id="prof-solved-easy-2">0</strong></span>
+                                                </div>
+                                                <div class="progress-bar-rail">
+                                                    <div class="progress-bar-fill green" id="prof-bar-easy-2" style="width: 0%"></div>
+                                                </div>
+                                            </div>
+                                            <!-- MEDIUM BAR -->
+                                            <div class="stats-bar-item" style="margin-bottom: 12px;">
+                                                <div class="bar-lbl-row">
+                                                    <span class="diff-tag yellow">Medium</span>
+                                                    <span class="bar-nums"><strong id="prof-solved-medium-2">0</strong></span>
+                                                </div>
+                                                <div class="progress-bar-rail">
+                                                    <div class="progress-bar-fill yellow" id="prof-bar-medium-2" style="width: 0%"></div>
+                                                </div>
+                                            </div>
+                                            <!-- HARD BAR -->
+                                            <div class="stats-bar-item">
+                                                <div class="bar-lbl-row">
+                                                    <span class="diff-tag red">Hard</span>
+                                                    <span class="bar-nums"><strong id="prof-solved-hard-2">0</strong></span>
+                                                </div>
+                                                <div class="progress-bar-rail">
+                                                    <div class="progress-bar-fill red" id="prof-bar-hard-2" style="width: 0%"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. STUDENT DASHBOARD VIEW -->
+    <div class="view-panel" id="view-dashboard-student">
+        <div class="dashboard-container glass-panel">
+            <div class="dashboard-header">
+                <div>
+                    <h2>Welcome, <span id="lbl-student-name" class="user-highlight">Candidate Dev</span></h2>
+                    <p class="meta-tagline">Enter your room code coordinates to join your technical session.</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" onclick="handleLogout()">Log Out</button>
+            </div>
+            <div class="join-room-card">
+                <h3>Enter Live Session Room ID</h3>
+                <p>Paste the room ID code provided by your interviewer (e.g. <code>ROOM-XXXX</code>) below.</p>
+                <div class="input-inline">
+                    <input type="text" id="ipt-student-room-id" placeholder="ROOM-4829" required>
+                    <button class="btn btn-action" onclick="joinStudentRoom()">Connect Workspace</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. UNIFIED COLLABORATIVE WORKSPACE (LIVE ROOM) -->
+    <div class="view-panel" id="view-live-room">
+        <div class="app-container">
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Cognitive<span>AI</span></h1>
+                        <span class="badge" id="lbl-collab-badge">Live Room: Synchronizing</span>
+                    </div>
+                </div>
+
+                <div class="session-timer">
+                    <span class="timer-dot"></span>
+                    <span id="duration-clock">00:00:00</span>
+                </div>
+
+                <div class="action-bar">
+                    <button id="btn-export-doc" class="btn btn-primary" title="Export meeting to MS Word Document">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                        </svg>
+                        <span>Export Transcript</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="exitLiveRoom()">Leave Session</button>
+                </div>
+            </header>
+
+            <!-- MAIN WORKSPACE SPLIT GRID -->
+            <main class="workspace-grid">
+                <!-- LEFT SECTION: VIDEOS & CHAT -->
+                <section class="left-panel">
+                    <!-- SPLIT VIDEOS -->
+                    <div class="video-grid">
+                        <!-- PEER STREAM / INTERVIEWER -->
+                        <div class="video-card glass-panel" id="card-interviewer">
+                            <div class="video-stream-container">
+                                <!-- Real Peer WebRTC video tag -->
+                                <video id="peer-webcam" autoplay playsinline class="student-video-feed hidden"></video>
+                                <div class="video-placeholder" id="peer-placeholder">
+                                    <!-- Dynamic animated AI visual fallback active if peer is offline -->
+                                    <div class="ai-avatar-container">
+                                        <svg class="ai-avatar-svg" viewBox="0 0 200 200" width="120" height="120">
+                                            <defs>
+                                                <linearGradient id="ai-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                    <stop offset="0%" stop-color="#8b5cf6" />
+                                                    <stop offset="100%" stop-color="#06b6d4" />
+                                                </linearGradient>
+                                            </defs>
+                                            <circle class="avatar-pulse" cx="100" cy="100" r="70" fill="none" stroke="url(#ai-glow)" stroke-width="2" />
+                                            <circle class="avatar-pulse-inner" cx="100" cy="100" r="60" fill="none" stroke="url(#ai-glow)" stroke-opacity="0.5" stroke-width="1.5" />
+                                            <circle class="avatar-head" cx="100" cy="100" r="50" fill="#0f172a" stroke="url(#ai-glow)" stroke-width="3" />
+                                            <circle cx="100" cy="100" r="40" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4 8" class="rotating-ring" />
+                                            <ellipse class="ai-eye eye-left" cx="80" cy="95" rx="6" ry="6" fill="#06b6d4" />
+                                            <ellipse class="ai-eye eye-right" cx="120" cy="95" rx="6" ry="6" fill="#06b6d4" />
+                                            <path class="ai-mouth" d="M85 115 Q100 115 115 115" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" fill="none" />
+                                        </svg>
+                                    </div>
+                                    <span class="placeholder-msg" id="lbl-peer-placeholder-status">Waiting for partner connection...</span>
+                                </div>
+                                <canvas id="canvas-ai-visualizer" class="audio-visualizer-canvas"></canvas>
+                            </div>
+                            <div class="video-overlay">
+                                <span class="speaker-name" id="lbl-peer-card-title">Interviewer Feed</span>
+                                <span class="status-indicator active" id="peer-status">Offline</span>
+                            </div>
+                        </div>
+
+                        <!-- LOCAL USER STREAM -->
+                        <div class="video-card glass-panel" id="card-student">
+                            <div class="video-stream-container">
+                                <video id="student-webcam" autoplay playsinline muted class="student-video-feed hidden"></video>
+                                <div class="video-placeholder" id="student-placeholder">
+                                    <div class="avatar-fallback">
+                                        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="12" cy="7" r="4"/>
+                                        </svg>
+                                    </div>
+                                    <span class="placeholder-msg">Camera Disabled</span>
+                                </div>
+                            </div>
+                            <div class="video-overlay">
+                                <span class="speaker-name" id="lbl-local-card-title">Local Feed (You)</span>
+                                <div class="media-controls">
+                                    <button id="btn-toggle-cam" class="ctrl-btn muted" title="Toggle Webcam">
+                                        <svg class="cam-icon-on hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                        <svg class="cam-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M21 21H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3m3-3h6l2 3h4a2 2 0 0 1 2 2v9.34"/></svg>
+                                    </button>
+                                    <button id="btn-toggle-mic" class="ctrl-btn muted" title="Toggle Audio (WebRTC)">
+                                        <svg class="mic-icon-on hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                        <svg class="mic-icon-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEETING TRANSCRIPT -->
+                    <div class="transcript-box glass-panel">
+                        <div class="panel-header">
+                            <h3>Session Chat & Transcripts</h3>
+                            <span class="live-pulse-badge">Synchronized Log</span>
+                        </div>
+                        <div class="transcript-scroll" id="transcript-container">
+                            <div class="transcript-item system-msg">
+                                <span class="time-stamp">System</span>
+                                <p>Room workspace instantiated. WebSockets synchronized. Real-time collaborations operational.</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-bar">
+                            <input type="text" id="chat-input" placeholder="Type a message or speak..." autocomplete="off">
+                            <button id="btn-chat-mic" class="chat-mic-btn" title="Voice Input">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    <line x1="12" y1="19" x2="12" y2="23"/>
+                                </svg>
+                            </button>
+                            <button id="btn-chat-send" class="chat-send-btn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"/>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT SECTION: DYNAMIC IDE & AI ASSESSMENTS -->
+                <section class="right-panel">
+                    <!-- IDE CONTROLS (LEETCODE SELECTOR INTEGRATION) -->
+                    <div class="ide-controls glass-panel">
+                        <div class="selector-group" style="flex: 1; max-width: 65%; position: relative;">
+                            <div class="search-wrapper" style="width: 100%; display: flex; align-items: center; gap: 8px; position: relative;">
+                                <label for="leetcode-search-input" style="font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap;">LeetCode Question:</label>
+                                <div style="position: relative; flex: 1;">
+                                    <input type="text" id="leetcode-search-input" placeholder="Search by number or name (e.g. 15 or Two Sum)..." autocomplete="off" style="width: 100%; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-glass); border-radius: 8px; padding: 6px 12px; color: var(--text-main); font-family: var(--font-sans); font-size: 13px; outline: none; transition: var(--transition-smooth);">
+                                    <div id="leetcode-suggestions-box" class="suggestions-dropdown hidden"></div>
+                                </div>
+                                <button id="btn-random-question" class="btn btn-secondary btn-sm" style="height: 32px; white-space: nowrap;">Pick Random</button>
+                            </div>
+                            <div class="select-wrapper" style="border-left: 1px dashed rgba(255,255,255,0.15); padding-left: 14px; margin-left: 8px;">
+                                <label for="language-selector">Language:</label>
+                                <select id="language-selector">
+                                    <option value="python">Python 3</option>
+                                    <option value="cpp">C++</option>
+                                    <option value="java">Java</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button id="btn-reset-code" class="btn btn-secondary">
+                                Reset
+                            </button>
+                            <button id="btn-run-code" class="btn btn-secondary">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                Run Code
+                            </button>
+                            <button id="btn-judge-code" class="btn btn-action">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                                </svg>
+                                Judge (AI Model)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC QUESTION TEXT -->
+                    <div class="question-container glass-panel">
+                        <h2 id="question-title">LeetCode 1: Two Sum</h2>
+                        <div class="scroll-wrapper">
+                            <p id="question-desc" class="question-description">
+                                Loading description constraints...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- MONACO-STYLE COLLABORATIVE WRITING editor -->
+                    <div class="editor-workspace glass-panel">
+                        <div class="editor-header">
+                            <div class="tab active" id="tab-editor">solution.py</div>
+                            <div class="editor-meta" id="editor-sync-status">Real-time room synchronizer active</div>
+                        </div>
+                        <div class="editor-container">
+                            <div class="line-numbers" id="editor-line-numbers">1</div>
+                            <textarea id="code-textarea" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- AI REPORT DRAWER -->
+                    <div class="ai-report-panel glass-panel" id="ai-report-drawer">
+                        <div class="panel-header tab-bar">
+                            <button class="report-tab active" data-tab="tab-console">Console Output</button>
+                            <button class="report-tab" data-tab="tab-complexity">AI Complexity Report</button>
+                            <button class="report-tab" data-tab="tab-optimizations">Code Optimizations</button>
+                        </div>
+
+                        <div class="report-content-container">
+                            <!-- CONSOLE TAB -->
+                            <div class="tab-pane active" id="tab-console">
+                                <div class="terminal-box">
+                                    <div class="terminal-header">
+                                        <span class="status-dot green"></span>
+                                        <span>leetcode-runner@cognitive-ai</span>
+                                    </div>
+                                    <div class="terminal-body" id="terminal-content">
+                                        <span class="system-prompt">> Sandbox ready. Select a LeetCode problem, write solution, and run compiler tests.</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- COMPLEXITY TAB -->
+                            <div class="tab-pane" id="tab-complexity">
+                                <div class="complexity-grid">
+                                    <div class="metric-card glass-card">
+                                        <div class="card-title">
+                                            <span>Time Complexity</span>
+                                            <span class="metric-value font-mono" id="time-val">O(N)</span>
+                                        </div>
+                                        <div class="rating-meter">
+                                            <div class="meter-bar green" id="time-meter" style="width: 80%"></div>
+                                        </div>
+                                        <div class="metric-summary" id="time-summary">
+                                            Assessments populate on AI request triggers.
+                                        </div>
+                                    </div>
+
+                                    <div class="metric-card glass-card">
+                                        <div class="card-title">
+                                            <span>Space Complexity</span>
+                                            <span class="metric-value font-mono" id="space-val">O(1)</span>
+                                        </div>
+                                        <div class="rating-meter">
+                                            <div class="meter-bar green" id="space-meter" style="width: 95%"></div>
+                                        </div>
+                                        <div class="metric-summary" id="space-summary">
+                                            Assessments populate on AI request triggers.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ai-analysis-details glass-card">
+                                    <h4>Gemini model Code Diagnostics</h4>
+                                    <ul id="ai-critique-list">
+                                        <li>Real-time LLM critiques compile dynamically.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- OPTIMIZATION TAB -->
+                            <div class="tab-pane" id="tab-optimizations">
+                                <div class="optimizations-container">
+                                    <div class="optimization-header">
+                                        <h4>Gemini suggested High-Performance Algorithm</h4>
+                                        <button class="btn btn-secondary btn-sm" id="btn-apply-suggestion">Apply Optimization</button>
+                                    </div>
+                                    <div class="code-compare-container">
+                                        <div class="suggested-code-block">
+                                            <pre><code id="suggested-code-content">// Optimized code suggestions load dynamically...</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- 7. EMAIL INVITATION DISPATCH PREVIEW MODAL -->
+    <div class="modal-overlay" id="modal-email-preview">
+        <div class="email-modal glass-panel">
+            <div class="email-modal-header">
+                <div class="client-controls">
+                    <span class="ctrl-circle red"></span>
+                    <span class="ctrl-circle yellow"></span>
+                    <span class="ctrl-circle green"></span>
+                </div>
+                <h3>Invitation Mail Dispatcher</h3>
+                <button class="btn-close" onclick="closeEmailPreviewModal()">&times;</button>
+            </div>
+            
+            <div class="email-meta-fields">
+                <div class="field-line">
+                    <span class="field-lbl">From:</span>
+                    <span class="field-val">CognitiveAI Panel &lt;invitation@cognitive.ai&gt;</span>
+                </div>
+                <div class="field-line">
+                    <span class="field-lbl">To:</span>
+                    <span class="field-val" id="lbl-mail-to">candidate@gmail.com</span>
+                </div>
+                <div class="field-line">
+                    <span class="field-lbl">Subject:</span>
+                    <span class="field-val" id="lbl-mail-subject">Scheduled Coding Interview Invitation</span>
+                </div>
+            </div>
+            
+            <div class="email-preview-body">
+                <div style="background-color: #ffffff; color: #1e293b; padding: 25px; border-radius: 8px; border: 1px solid #e2e8f0; font-family: sans-serif; line-height: 1.6;">
+                    <div style="border-bottom: 3px solid #8b5cf6; padding-bottom: 12px; margin-bottom: 20px;">
+                        <h2 style="color: #6d28d9; font-size: 20px; margin: 0; font-weight: bold;">CognitiveAI Assessment Panel</h2>
+                    </div>
+                    <p>Dear <strong id="lbl-email-candidate-name">Candidate Name</strong>,</p>
+                    <p>You have been scheduled for a collaborative technical coding assessment with <strong id="lbl-email-interviewer-name">Dr. Evelyn</strong>. Please find your details below:</p>
+                    
+                    <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; text-align: left;">
+                        <tr>
+                            <th style="padding: 8px; border: 1px solid #e2e8f0; background-color: #f8fafc; font-weight: bold; width: 35%;">Room Token ID</th>
+                            <td style="padding: 8px; border: 1px solid #e2e8f0; color: #06b6d4; font-weight: bold;" id="lbl-email-room-id">ROOM-1234</td>
+                        </tr>
+                        <tr>
+                            <th style="padding: 8px; border: 1px solid #e2e8f0; background-color: #f8fafc; font-weight: bold;">Scheduled Time</th>
+                            <td style="padding: 8px; border: 1px solid #e2e8f0; font-weight: bold;" id="lbl-email-time">2026-05-26 10:00 AM</td>
+                        </tr>
+                        <tr>
+                            <th style="padding: 8px; border: 1px solid #e2e8f0; background-color: #f8fafc; font-weight: bold;">Duration</th>
+                            <td style="padding: 8px; border: 1px solid #e2e8f0;" id="lbl-email-duration">45 Minutes</td>
+                        </tr>
+                    </table>
+                    
+                    <p style="margin: 20px 0;">To join the assessment workspace directly (no registration required), click the button below:</p>
+                    
+                    <div style="text-align: center; margin: 24px 0;">
+                        <a id="lnk-email-direct-join" href="#" target="_blank" style="background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: #ffffff; text-decoration: none; padding: 10px 24px; font-weight: bold; border-radius: 6px; font-size: 14px; display: inline-block;">Join Live Workspace</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="email-modal-footer">
+                <button class="btn btn-secondary" onclick="closeEmailPreviewModal()">Close Preview</button>
+                <a id="lnk-modal-external-join" class="btn btn-action" href="#" target="_blank">Simulate Candidate Click</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO ENGINE HOOK -->
+    <div id="ai-audio-holder"></div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>

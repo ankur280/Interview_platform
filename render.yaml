@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: interview-ai-platform
+    env: docker
+    plan: free # Deploys on Render's 100% Free tier (no card details required)
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/database.json # Stores database locally in the container
+      - key: JWT_SECRET
+        generateValue: true # Generates a random secure JWT signing key automatically
+      - key: GOOGLE_CLIENT_ID
+        sync: false # Provide your Google OAuth client ID in the Render environment panel
+      - key: SMTP_USER
+        sync: false # Provide your Gmail SMTP email address (optional, for magic links)
+      - key: SMTP_PASSWORD
+        sync: false # Provide your Gmail SMTP App Password (optional, for magic links)

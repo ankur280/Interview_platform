@@ -1,0 +1,230 @@
+{
+    "users": {
+        "oosdifo": {
+            "username": "oosdifo",
+            "password": "2d3380f14d22fc5562499e615349b982:624f405a7ea12ab1fcc0eccf0409595e118465a7d29b013e4d2ed89dff6a75a3",
+            "role": "interviewer"
+        },
+        "ankur": {
+            "username": "ankur",
+            "password": "83a56bcb3c559abb7c0b77d5e96ead7c:625f190576cdb6edb2ac0aed105550a7a18b802bbf685f004c4ca51312ae603f",
+            "role": "interviewer",
+            "profile": {
+                "realName": "Ankur Rai",
+                "bio": "Senior Solutions Architect",
+                "company": "CognitiveAI",
+                "github": "github.com/ankur",
+                "website": "ankur.dev",
+                "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+                "easySolved": 30,
+                "mediumSolved": 60,
+                "hardSolved": 15
+            }
+        },
+        "ayush": {
+            "username": "ayush",
+            "password": "7f68229a4c2f8df51cbf185c94c890f1:3cd9e311942ca81ce8e791a343bc19e4e6ec6206364dd4aeedea65758cabcbe6",
+            "role": "student"
+        },
+        "leetcode_dev": {
+            "username": "leetcode_dev",
+            "password": "d89cdd442ba903f354011660ae0bc9e8:92f7aa287597f628a944a13db582da5e2ba34de3fca99436f3fb41f2281055ed",
+            "role": "interviewer"
+        },
+        "testuser": {
+            "username": "testuser",
+            "password": "7690cc1005b415e02a4eeb1a091fcc06:7fd27cb6cc307d62d1983426709cc0c94859b80e8c00bf3854f6fc07f0f8785d",
+            "role": "student"
+        }
+    },
+    "sessions": {
+        "ROOM-7209": {
+            "code": "",
+            "language": "python",
+            "problem": "twosum",
+            "chat_history": []
+        },
+        "ROOM-9851": {
+            "code": "def twoSum(nums: list[int], target: int) -> list[int]:\n    # Write your solution here\n    return []",
+            "language": "python",
+            "problem": "twosum",
+            "chat_history": [
+                {
+                    "speaker": "Interviewer (ankur)",
+                    "text": "hiii",
+                    "time": "07:10 PM"
+                }
+            ]
+        }
+    },
+    "schedules": {
+        "ROOM-1038": {
+            "roomId": "ROOM-1038",
+            "candidateName": "ankur",
+            "candidateEmail": "figmaankur@gmail.com",
+            "startTime": "2026-05-26 07:30 PM",
+            "endTime": "2026-05-26 08:15 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-1038&role=student&username=ankur",
+            "interviewer": "ankurkrrai6",
+            "status": "Completed"
+        },
+        "ROOM-2997": {
+            "roomId": "ROOM-2997",
+            "candidateName": "ankur",
+            "candidateEmail": "figmaankur@gmail.com",
+            "startTime": "2026-05-26 07:30 PM",
+            "endTime": "2026-05-26 08:15 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-2997&role=student&username=ankur",
+            "interviewer": "ankurkrrai6",
+            "status": "Scheduled"
+        },
+        "ROOM-8787": {
+            "roomId": "ROOM-8787",
+            "candidateName": "ankur",
+            "candidateEmail": "figmaankur@gmail.com",
+            "startTime": "2026-05-26 07:40 PM",
+            "endTime": "2026-05-26 08:25 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-8787&role=student&username=ankur",
+            "interviewer": "interviewer admin",
+            "status": "Completed"
+        },
+        "ROOM-8948": {
+            "roomId": "ROOM-8948",
+            "candidateName": "ankur",
+            "candidateEmail": "figmaankur@gmail.com",
+            "startTime": "2026-05-26 07:56 PM",
+            "endTime": "2026-05-26 08:41 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-8948&role=student&username=ankur",
+            "interviewer": "ankur",
+            "status": "Completed"
+        },
+        "ROOM-3577": {
+            "roomId": "ROOM-3577",
+            "candidateName": "ankur",
+            "candidateEmail": "figmaankur@gmail.com",
+            "startTime": "2026-05-26 08:14 PM",
+            "endTime": "2026-05-26 08:59 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-3577&role=student&username=ankur",
+            "interviewer": "ankur",
+            "status": "Completed"
+        },
+        "ROOM-9872": {
+            "roomId": "ROOM-9872",
+            "candidateName": "Test Student",
+            "candidateEmail": "teststudent@gmail.com",
+            "startTime": "2026-05-26 09:00 PM",
+            "endTime": "2026-05-26 09:45 PM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-9872&role=student&username=Test_Student",
+            "interviewer": "ankur",
+            "status": "Scheduled"
+        },
+        "ROOM-8377": {
+            "roomId": "ROOM-8377",
+            "candidateName": "ankur",
+            "candidateEmail": "ankur@gmail.com",
+            "startTime": "2026-05-27 09:40 AM",
+            "endTime": "2026-05-27 10:25 AM",
+            "duration": 45,
+            "directUrl": "http://localhost:8000/?room=ROOM-8377&role=student&username=ankur",
+            "interviewer": "ankur",
+            "status": "Scheduled"
+        }
+    },
+    "past_sessions": [
+        {
+            "roomId": "ROOM-1038",
+            "code": "",
+            "language": "python",
+            "problem": "1",
+            "chat_history": [],
+            "interviewer": "ankurkrrai6",
+            "startTime": "2026-05-26 07:30 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-8787",
+            "code": "class Solution(object):\n    def minEatingSpeed(self, piles, h):\n        \"\"\"\n        :type piles: List[int]\n        :type h: int\n        :rtype: int\n        \"\"\"\n        ",
+            "language": "python",
+            "problem": "875",
+            "chat_history": [],
+            "interviewer": "interviewer admin",
+            "startTime": "2026-05-26 07:40 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-8948",
+            "code": "class Solution(object):\n    def twoSum(self, nums, target):\n        \"\"\"\n        :type nums: List[int]\n        :type target: int\n        :rtype: List[int]\n        \"\"\"\n        ",
+            "language": "python",
+            "problem": "1",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 07:56 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-8948",
+            "code": "",
+            "language": "python",
+            "problem": "two-sum",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 07:56 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-3577",
+            "code": "/**\n * @param {number[]} arr\n * @return {number}\n */\nvar maxChunksToSorted = function(arr) {\n    \n};",
+            "language": "javascript",
+            "problem": "768",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 08:14 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-3577",
+            "code": "",
+            "language": "python",
+            "problem": "two-sum",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 08:14 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-3577",
+            "code": "",
+            "language": "python",
+            "problem": "two-sum",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 08:14 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-3577",
+            "code": "",
+            "language": "python",
+            "problem": "two-sum",
+            "chat_history": [],
+            "interviewer": "ankur",
+            "startTime": "2026-05-26 08:14 PM",
+            "candidateName": "ankur"
+        },
+        {
+            "roomId": "ROOM-9851",
+            "code": "print('hello')",
+            "language": "python",
+            "problem": "two-sum",
+            "chat_history": [],
+            "interviewer": "Interviewer Admin",
+            "startTime": "2026-05-27 09:25 AM"
+        }
+    ]
+}
